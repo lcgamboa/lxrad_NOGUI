@@ -29,6 +29,8 @@
 #include"../include/capplication.h"
 #include<stdio.h>
 #include<unistd.h>
+#include<stdlib.h>
+#include<pwd.h>
 #include<dirent.h>
 #include<sys/stat.h>
 #include <minizip/zip.h>
@@ -765,20 +767,35 @@ lxListDirRec(const lxString & dirname)
 lxString
 lxGetDocumentsDir(lxString appname)
 {
- return lxString ("/home/") + getlogin () + "/Documents/";
+ return lxGetHomeDir () + "Documents/";
 }
 
+// getlogin() is NULL for a process with no login session (a CI runner, a
+// systemd service, a container), which made every path here "/home//...".
+// Then use $HOME, and failing that the password database.
 lxString
 lxGetHomeDir(void)
 {
- return lxString ("/home/") + getlogin () + "/";
+ const char * login = getlogin ();
+ if (login && login[0])
+  return lxString ("/home/") + login + "/";
+
+ const char * home = getenv ("HOME");
+ if (home && home[0])
+  return lxString (home) + "/";
+
+ struct passwd * pw = getpwuid (getuid ());
+ if (pw && pw->pw_dir && pw->pw_dir[0])
+  return lxString (pw->pw_dir) + "/";
+
+ return "/home/";
 }
 
 
 lxString
 lxGetUserDataDir(lxString appname)
 {
- return lxString ("/home/") + getlogin () + "/." + appname;
+ return lxGetHomeDir () + "." + appname;
 }
 
 lxString
