@@ -285,7 +285,7 @@ CEdit::SetHeight (uint height)
 void
 CEdit::button_press (vEvent event)
 {
-  int n;
+  int n=0;
   lxString buffer;
   switch (event.button.button)
     {
