@@ -1218,12 +1218,12 @@ xml_in(lxString data, lxString & name, lxString & type, lxString & value)
 lxString
 basename(const lxString & str)
 {
-#ifndef __WXMSW__
- int pos = str.rfind (lxT ("/"));
-#else
+#ifdef _WIN_
  int pos = str.rfind (lxT ("\\"));
  if (pos == -1)
   pos = str.rfind (lxT ("/"));
+#else
+ int pos = str.rfind (lxT ("/"));
 #endif
  return str.substr (pos + 1, str.size () - pos - 1);
 }
@@ -1231,12 +1231,12 @@ basename(const lxString & str)
 lxString
 dirname(const lxString & str)
 {
-#ifndef __WXMSW__
- int pos = str.rfind (lxT ("/"));
-#else
+#ifdef _WIN_
  int pos = str.rfind (lxT ("\\"));
  if (pos == -1)
   pos = str.rfind (lxT ("/"));
+#else
+ int pos = str.rfind (lxT ("/"));
 #endif
  return str.substr (0, pos + 1);
 }

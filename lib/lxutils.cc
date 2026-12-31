@@ -916,7 +916,15 @@ lxListDirRec(const lxString & dirname)
 lxString
 lxGetDocumentsDir(lxString appname)
 {
+#ifdef _WIN_
+ const char * userprofile = getenv ("USERPROFILE");
+ if (userprofile && userprofile[0])
+  return lxString (userprofile) + "/Documents/";
+
  return lxGetHomeDir () + "Documents/";
+#else
+ return lxGetHomeDir () + "Documents/";
+#endif
 }
 
 // getlogin() is NULL for a process with no login session (a CI runner, a
@@ -926,19 +934,28 @@ lxString
 lxGetHomeDir(void)
 {
 #ifdef _WIN_
+ const char * userprofile = getenv ("USERPROFILE");
+ if (userprofile && userprofile[0])
+  return lxString (userprofile) + "/";
+
  const char * home = getenv ("HOME");
  if (home && home[0])
   return lxString (home) + "/";
 
- const char * userprofile = getenv ("USERPROFILE");
- if (userprofile && userprofile[0])
-  return lxString (userprofile) + "/";
+ const char * homedrive = getenv ("HOMEDRIVE");
+ const char * homepath = getenv ("HOMEPATH");
+ if (homedrive && homedrive[0] && homepath && homepath[0])
+  return lxString (homedrive) + lxString (homepath) + "/";
 
  return "C:/";
 #elif defined(__APPLE__)
  const char * home = getenv ("HOME");
  if (home && home[0])
   return lxString (home) + "/";
+
+ struct passwd * pw = getpwuid (getuid ());
+ if (pw && pw->pw_dir && pw->pw_dir[0])
+  return lxString (pw->pw_dir) + "/";
 
  return "/Users/";
 #else
@@ -962,7 +979,17 @@ lxGetHomeDir(void)
 lxString
 lxGetUserDataDir(lxString appname)
 {
+#ifdef _WIN_
+ const char * appdata = getenv ("APPDATA");
+ if (appdata && appdata[0])
+  return lxString (appdata) + "/" + appname;
+
+ return lxGetHomeDir () + "AppData/Roaming/" + appname;
+#elif defined(__APPLE__)
+ return lxGetHomeDir () + "Library/Application Support/" + appname;
+#else
  return lxGetHomeDir () + "." + appname;
+#endif
 }
 
 lxString
@@ -975,6 +1002,11 @@ lxGetTempDir(lxString appname)
  if (tmp && tmp[0])
   return lxString (tmp) + "/";
  return "./";
+#elif defined(__APPLE__)
+ const char * tmp = getenv ("TMPDIR");
+ if (tmp && tmp[0])
+  return lxString (tmp) + "/";
+ return "/tmp/";
 #else
  return "/tmp/";
 #endif
@@ -1122,7 +1154,7 @@ lxString
 lxGetLocalFile(lxString file)
 {
 
-#ifndef __WXMSW__
+#ifndef _WIN_
  if (file.Contains ("http"))
   {
    lxString appname = lowercase (basename(Application->Aargv[0]));
