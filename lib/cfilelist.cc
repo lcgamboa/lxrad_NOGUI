@@ -30,9 +30,15 @@
 CFileList::CFileList (void)
 {
   SetClass ("CFileList");
+#ifdef _WIN_
+  Dir = ".";
+#elif defined(__APPLE__)
+  Dir = lxGetCwd ();
+#else
   char *temp = get_current_dir_name ();
   Dir = temp;
   free(temp);
+#endif
   EvFileListSelectDir = NULL;
   EvFileListSelectFile = NULL;
   ItemsType = NULL;
@@ -52,14 +58,23 @@ int
 CFileList::Create (CControl * control)
 {
   int ret=CList::Create (control);
+#ifdef _WIN_
+  lxString temp = ".";
+#elif defined(__APPLE__)
+  lxString temp = lxGetCwd ();
+#else
   char *temp = get_current_dir_name ();
+#endif
   SetVisible (false, false);
   SetDir (temp);
   SetVisible (true, false);
+#if !defined(_WIN_) && !defined(__APPLE__)
   free(temp);
+#endif
   return ret;
 }
 
+#ifndef _WIN_
 int
 file_filter (const struct dirent *de)
 {
@@ -78,10 +93,20 @@ dir_filter (const struct dirent *de)
   else
     return 0;
 };
+#endif
 
 void
 CFileList::SetDir (lxString dir)
 {
+#ifdef _WIN_
+  chdir (dir.c_str ());
+  Dir = dir;
+  Scroll->SetPosition (0);
+  ItemsList.Clear ();
+  SelectedItem = -1;
+  Draw ();
+  return;
+#else
   struct dirent **dirs = NULL;
   struct dirent **files = NULL;
   int n;
@@ -129,6 +154,7 @@ CFileList::SetDir (lxString dir)
   files = NULL;
   
   Draw ();
+#endif
 };
 
 void

@@ -26,6 +26,10 @@
 #ifndef MSTRING
 #define MSTRING
 
+#ifdef _WIN_
+typedef unsigned int uint;
+#endif
+
 #include<stdio.h>
 #include<stdlib.h>
 #include<string.h>

@@ -52,6 +52,19 @@ using namespace std;
 #include<string.h>
 #include<ctype.h>
 
+#ifdef _WIN_
+#include<sys/time.h>
+#include<pthread.h>
+#include<stdint.h>
+typedef unsigned int uint;
+#ifndef DT_REG
+#define DT_REG 8
+#endif
+#ifndef DT_DIR
+#define DT_DIR 4
+#endif
+#endif
+
 #include"lxutils.h"
 
 #define Initialize int pmain(void); static CApplication application; CApplication *Application=&application;\

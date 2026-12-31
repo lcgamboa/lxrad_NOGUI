@@ -140,7 +140,11 @@ CDirDialog::ButtonRelease3 (CControl * control, uint button, uint x, uint y,
 {
  lxString texto = "untitled";
  if (Input ("Dir Name:", texto))
+#ifdef _WIN_
+  if (mkdir (texto.c_str ()) != 0)
+#else
   if (mkdir (texto.c_str (), S_IRWXU | S_IRWXG | S_IROTH | S_IXOTH) != 0)
+#endif
    {
     Message (strerror (errno));
    };

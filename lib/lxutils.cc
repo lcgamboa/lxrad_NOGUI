@@ -30,12 +30,24 @@
 #include<stdio.h>
 #include<unistd.h>
 #include<stdlib.h>
+#ifndef _WIN_
 #include<pwd.h>
+#endif
 #include<dirent.h>
 #include<sys/stat.h>
 #include <minizip/zip.h>
 #include <minizip/unzip.h>
 #include <fcntl.h>
+#ifdef _WIN_
+#include <windows.h>
+#elif defined(__APPLE__)
+#include <mach-o/dyld.h>
+#include <limits.h>
+#include <stdint.h>
+#ifndef PATH_MAX
+#define PATH_MAX 4096
+#endif
+#endif
 
 #include<pthread.h>
 
@@ -251,9 +263,16 @@ lxFileName::Assign(lxString fname)
 void
 lxFileName::MakeAbsolute(void)
 {
+#ifdef _WIN_
+ try {
+  FName = std::filesystem::absolute (FName.c_str ()).string ();
+ } catch (const std::filesystem::filesystem_error&) {
+ }
+#else
  char resolved_path[PATH_MAX];
  realpath (FName, resolved_path);
  FName = resolved_path;
+#endif
 }
 
 lxString
@@ -547,7 +566,7 @@ lxUnzipDir(const lxString &in_filename, const lxString &out_dirname)
         continue;
        }
 
-      FILE * fout = fopen (target.c_str (), "wb");
+      FILE * fout = fopen (target.string ().c_str (), "wb");
       if (fout == NULL)
        {
         error = true;
@@ -658,7 +677,7 @@ lxZipDir(const lxString &in_dirname, const lxString &out_filename)
     if (!fs::is_regular_file (entries[i], ec))
       continue;
 
-    FILE * file = fopen (entries[i].c_str (), "rb");
+    FILE * file = fopen (entries[i].string ().c_str (), "rb");
     if (file)
      {
       fseek (file, 0, SEEK_END);
@@ -714,6 +733,17 @@ lxRemoveFile(const char * fname)
 bool
 lxCopyFile(lxString srcfname, lxString dstfname)
 {
+#if defined(_WIN_) || defined(__APPLE__)
+  try {
+    if (std::filesystem::copy_file(srcfname.c_str (), dstfname.c_str (),
+        std::filesystem::copy_options::overwrite_existing)) {
+      return 0;
+    }
+  } catch (const std::filesystem::filesystem_error& e) {
+    eprint(lxString("Error: ") + e.what () + "\n");
+  }
+  return -1;
+#else
   int fd_in, fd_out;
   off_t        size, ret;
   struct stat  stat;
@@ -751,6 +781,7 @@ lxCopyFile(lxString srcfname, lxString dstfname)
   close(fd_out);
            
  return 0;
+#endif
 }
 
 bool
@@ -894,6 +925,23 @@ lxGetDocumentsDir(lxString appname)
 lxString
 lxGetHomeDir(void)
 {
+#ifdef _WIN_
+ const char * home = getenv ("HOME");
+ if (home && home[0])
+  return lxString (home) + "/";
+
+ const char * userprofile = getenv ("USERPROFILE");
+ if (userprofile && userprofile[0])
+  return lxString (userprofile) + "/";
+
+ return "C:/";
+#elif defined(__APPLE__)
+ const char * home = getenv ("HOME");
+ if (home && home[0])
+  return lxString (home) + "/";
+
+ return "/Users/";
+#else
  const char * login = getlogin ();
  if (login && login[0])
   return lxString ("/home/") + login + "/";
@@ -907,6 +955,7 @@ lxGetHomeDir(void)
   return lxString (pw->pw_dir) + "/";
 
  return "/home/";
+#endif
 }
 
 
@@ -919,12 +968,40 @@ lxGetUserDataDir(lxString appname)
 lxString
 lxGetTempDir(lxString appname)
 {
+#ifdef _WIN_
+ const char * tmp = getenv ("TEMP");
+ if (!tmp || !tmp[0])
+  tmp = getenv ("TMP");
+ if (tmp && tmp[0])
+  return lxString (tmp) + "/";
+ return "./";
+#else
  return "/tmp/";
+#endif
 }
 
 lxString
 lxGetExecutablePath(lxString appname)
 {
+#ifdef _WIN_
+ char buff[MAX_PATH];
+ DWORD size = GetModuleFileNameA (NULL, buff, sizeof (buff));
+ if (size == 0)
+  return "";
+ if (size >= sizeof (buff))
+  size = sizeof (buff) - 1;
+ buff[size] = 0;
+ return buff;
+#elif defined(__APPLE__)
+ char buff[PATH_MAX];
+ uint32_t size = sizeof (buff);
+ if (_NSGetExecutablePath (buff, &size) != 0)
+  return "";
+ char resolved[PATH_MAX];
+ if (realpath (buff, resolved))
+  return resolved;
+ return buff;
+#else
  char buff[1024];	
  int size = readlink("/proc/self/exe",buff,1023);
  if(size == -1)
@@ -933,6 +1010,7 @@ lxGetExecutablePath(lxString appname)
  }
  buff[size]=0;
  return buff;
+#endif
 }
 
 
