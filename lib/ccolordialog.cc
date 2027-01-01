@@ -80,7 +80,7 @@ CColorDialog::SetColor (lxColor c)
 }
 
 void 
-CColorDialog::SetColor (uint r, uint g, uint b)
+CColorDialog::SetColor (unsigned int r, unsigned int g, unsigned int b)
 {
   Color=ColorByRGB(r,g,b);	
 }

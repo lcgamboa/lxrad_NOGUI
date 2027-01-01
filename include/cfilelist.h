@@ -56,10 +56,10 @@ public:
   lxString GetSelectedDir (void);
   lxString GetSelectedFile (void);
 //events
-  void DirButtonClick (CControl * control, uint button, uint x, uint y,
-			     uint state);
-  void FileButtonRelease (CControl * control, uint button, uint x, uint y,
-			  uint state);
+  void DirButtonClick (CControl * control, unsigned int button, unsigned int x, unsigned int y,
+			     unsigned int state);
+  void FileButtonRelease (CControl * control, unsigned int button, unsigned int x, unsigned int y,
+			  unsigned int state);
   void (CControl::*EvFileListSelectFile) (CFileList * flist);
   void (CControl::*EvFileListSelectDir) (CFileList * flist);
 };

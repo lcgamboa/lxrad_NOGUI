@@ -40,7 +40,7 @@ public:
   void SetItems (lxString litens);
   lxString GetItems (void);
   void listchange1 (CList * list);
-  void buttonpress1 (CControl * control, uint key, uint x, uint y,uint mask);
+  void buttonpress1 (CControl * control, unsigned int key, unsigned int x, unsigned int y,unsigned int mask);
   CComboDialog (void);
 };
 

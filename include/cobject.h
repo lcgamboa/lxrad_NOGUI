@@ -43,11 +43,11 @@ class CObject
 {
 protected:
   bool Ev[EVMAX];
-  uint Evcount;
+  unsigned int Evcount;
   lxString Name;
   lxString Class;
   lxStringList Context;
-  uint Tag;
+  unsigned int Tag;
   int Aux;
 public:
     CObject (void);
@@ -111,13 +111,13 @@ public:
   * \param tag.
   * \return void.
   */
-  void SetTag (uint tag);
+  void SetTag (unsigned int tag);
  /**
   * Get Object Tag.
   *
   * \return Object Tag
   */
-  uint GetTag (void);
+  unsigned int GetTag (void);
  /**
   * Set Object Aux.
   *

@@ -79,7 +79,7 @@ lxString
 CStatusbar::GetFields (void)
 {
   lxString list = lxT("");
-  for (uint c = 0; c < Fields.GetLinesCount (); c++)
+  for (unsigned int c = 0; c < Fields.GetLinesCount (); c++)
     {
       list += Fields.GetLine (c) + lxT(",");
     };

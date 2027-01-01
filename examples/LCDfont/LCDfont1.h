@@ -17,11 +17,11 @@ class CPWindow1:public CPWindow
   /*#Events*/
   void _EvOnCreate(CControl * control);
   void _EvOnShow(CControl * control);
-  void draw1_EvMouseButtonPress(CControl * control, uint button, uint x, uint y,uint state);
+  void draw1_EvMouseButtonPress(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
   void draw1_EvOnDraw(CControl * control);
-  void button1_EvMouseButtonClick(CControl * control, uint button, uint x, uint y,uint state);
-  void button2_EvMouseButtonClick(CControl * control, uint button, uint x, uint y,uint state);
-  void button3_EvMouseButtonClick(CControl * control, uint button, uint x, uint y,uint state);
+  void button1_EvMouseButtonClick(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
+  void button2_EvMouseButtonClick(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
+  void button3_EvMouseButtonClick(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
 
   /*#Others*/
   CPWindow1(void);

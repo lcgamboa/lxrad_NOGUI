@@ -66,8 +66,8 @@ CDialog::CDialog (void)
 };
 
 void
-CDialog::ButtonRelease1 (CControl * control, uint button, uint x, uint y,
-			 uint state)
+CDialog::ButtonRelease1 (CControl * control, unsigned int button, unsigned int x, unsigned int y,
+			 unsigned int state)
 {
   Return = control->GetTag ();
   HideExclusive ();

@@ -36,9 +36,9 @@
 class CTimer:public CControl
 {
 protected:
-  uint Time;
+  unsigned int Time;
   bool Run;
-  uint OverTime;
+  unsigned int OverTime;
 public:
   struct timeval  tv;
    CTimer (void);
@@ -51,10 +51,10 @@ public:
   void SetRunState (bool run);
   bool GetRunState ();
   //propiedades
-  void SetOverTime (uint overtime);
-  uint GetOverTime (void);
-  void SetTime (uint time);
-  uint GetTime (void);
+  void SetOverTime (unsigned int overtime);
+  unsigned int GetOverTime (void);
+  void SetTime (unsigned int time);
+  unsigned int GetTime (void);
   void on_time (void);
   void (CControl::*EvOnTime) (CControl * control);
 };

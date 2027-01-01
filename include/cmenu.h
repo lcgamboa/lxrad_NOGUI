@@ -36,7 +36,7 @@ private:
   bool Press;
   lxString MenuItems;	  
 public:
-  uint NextItemX;
+  unsigned int NextItemX;
   CMenu (void);
   void SetX(int x);
   void SetY(int y);

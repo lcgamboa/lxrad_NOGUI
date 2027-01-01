@@ -264,7 +264,7 @@ CFileList::SetContext (lxStringList context)
 {
   Erase ();
   CControl::SetContext (context);
-  for (uint i = 0; i < context.GetLinesCount (); i++)
+  for (unsigned int i = 0; i < context.GetLinesCount (); i++)
     {
       lxString line = Context.GetLine (i);
       lxString arg;
@@ -348,8 +348,8 @@ CFileList::GetSelectedFile (void)
 };
 
 void
-CFileList::DirButtonClick (CControl * control, uint button, uint x,
-			   uint y, uint state)
+CFileList::DirButtonClick (CControl * control, unsigned int button, unsigned int x,
+			   unsigned int y, unsigned int state)
 {
   CLabel *item;
   lxString dir = GetSelectedDir ();
@@ -386,8 +386,8 @@ CFileList::dir_selected (void)
 };
 
 void
-CFileList::FileButtonRelease (CControl * control, uint button, uint x, uint y,
-			      uint state)
+CFileList::FileButtonRelease (CControl * control, unsigned int button, unsigned int x, unsigned int y,
+			      unsigned int state)
 {
   file_selected ();
   change_item();

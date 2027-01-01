@@ -65,9 +65,9 @@ public:
   void Line (int x1, int y1, int x2, int y2);
   void Lines (lxPoint * points, int npoints);
   void Rectangle (int x, int y, int w, int h);
-  void Frame (int x, int y, int w, int h, uint wb = 1);
-  void LowerFrame (int x, int y, int w, int h, uint wb = 1);
-  void RaiserFrame (int x, int y, int w, int h, uint wb = 1);
+  void Frame (int x, int y, int w, int h, unsigned int wb = 1);
+  void LowerFrame (int x, int y, int w, int h, unsigned int wb = 1);
+  void RaiserFrame (int x, int y, int w, int h, unsigned int wb = 1);
   void Text (lxString text, int x, int y);
   void RotatedText (lxString str, int x, int y, int orientation);
   void ImgText (int x, int y, lxString text);

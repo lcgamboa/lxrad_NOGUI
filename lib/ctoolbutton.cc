@@ -94,7 +94,7 @@ CToolButton::SetContext (lxStringList context)
 {
   Erase ();
   CControl::SetContext (context);
-  for (uint i = 0; i < context.GetLinesCount (); i++)
+  for (unsigned int i = 0; i < context.GetLinesCount (); i++)
     {
       lxString line = Context.GetLine (i);
       lxString arg;
@@ -147,14 +147,14 @@ CToolButton::GetPixmapFileName (void)
 };
 
 void
-CToolButton::SetWidth (uint width)
+CToolButton::SetWidth (unsigned int width)
 {
   CControl::SetWidth (width);
   Xpm->SetWidth (width - 4);
 };
 
 void
-CToolButton::SetHeight (uint height)
+CToolButton::SetHeight (unsigned int height)
 {
   CControl::SetHeight (height);
   Xpm->SetHeight (height - 4);

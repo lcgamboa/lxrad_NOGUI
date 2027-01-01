@@ -106,8 +106,8 @@ protected:
   int BTimePress, BTimeRelease, BTimeClick;
   int X, Y;
   int RX, RY;
-  uint Width, Height;
-  uint Border;
+  unsigned int Width, Height;
+  unsigned int Border;
   XColor Color;
   XColor DisableColor;
   lxString ColorName;
@@ -117,7 +117,7 @@ protected:
   int Pen;
   lxString FontName;
   int *CFont;
-  uint FontSize;
+  unsigned int FontSize;
   CControl *Owner;
   bool GChanges;
   bool Visible;
@@ -148,8 +148,8 @@ public:
   //void SetFont (XFontStruct * font);
   //XFontStruct *GetFont (void);
   lxString GetFontName (void);
-  void SetFontSize (uint size);
-  uint GetFontSize (void);
+  void SetFontSize (unsigned int size);
+  unsigned int GetFontSize (void);
   void SetFontFamily (int family);
   virtual void SetX (int x);
   int GetX (void);
@@ -158,12 +158,12 @@ public:
   void CalcRXY(void);
   int GetRX (void);
   int GetRY (void);
-  virtual void SetBorder (uint border);
+  virtual void SetBorder (unsigned int border);
   unsigned int GetBorder (void);
   virtual void SetWidth (unsigned w);
-  uint GetWidth (void);
+  unsigned int GetWidth (void);
   virtual void SetHeight (unsigned h);
-  uint GetHeight (void);
+  unsigned int GetHeight (void);
   void SetColor (XColor c);
   void SetColor (const lxString name);
   void SetColor (unsigned r, unsigned g, unsigned b);
@@ -187,7 +187,7 @@ public:
   int GetChildCount (void);
   void SetHint(lxString hint);
   lxString GetHint(void);
-  CControl *GetChild (uint child);
+  CControl *GetChild (unsigned int child);
   CControl *GetChildByName (const lxString child);
   virtual void CreateChild (CControl * control);
   virtual void DestroyChild (CControl * control);
@@ -214,14 +214,14 @@ public:
   virtual void on_draw (void);
   virtual void on_drop_files(vEvent event);
 
-  void (CControl::*EvMouseMove) (CControl * control, uint button, uint x, uint y, uint mask);
-  void (CControl::*EvMouseButtonPress) (CControl * control, uint button, uint x, uint y, uint mask);
-  void (CControl::*EvMouseButtonRelease) (CControl * control, uint button,uint x, uint y, uint mask);
-  void (CControl::*EvMouseButtonClick) (CControl * control, uint button, uint x, uint y, uint mask);
-  void (CControl::*EvMouseButtonDoubleClick) (CControl * control, uint button, uint x, uint y, uint mask);
-  void (CControl::*EvKeyboardPress) (CControl * control,const uint keyval,const uint hardware_keycode,const  uint state);
-  void (CControl::*EvKeyboardRelease) (CControl * control,const uint keyval,const uint hardware_keycode,const uint state);
-  void (CControl::*EvKeyboardKey) (CControl * control, uint key, uint x, uint y, uint mask);
+  void (CControl::*EvMouseMove) (CControl * control, unsigned int button, unsigned int x, unsigned int y, unsigned int mask);
+  void (CControl::*EvMouseButtonPress) (CControl * control, unsigned int button, unsigned int x, unsigned int y, unsigned int mask);
+  void (CControl::*EvMouseButtonRelease) (CControl * control, unsigned int button,unsigned int x, unsigned int y, unsigned int mask);
+  void (CControl::*EvMouseButtonClick) (CControl * control, unsigned int button, unsigned int x, unsigned int y, unsigned int mask);
+  void (CControl::*EvMouseButtonDoubleClick) (CControl * control, unsigned int button, unsigned int x, unsigned int y, unsigned int mask);
+  void (CControl::*EvKeyboardPress) (CControl * control,const unsigned int keyval,const unsigned int hardware_keycode,const  unsigned int state);
+  void (CControl::*EvKeyboardRelease) (CControl * control,const unsigned int keyval,const unsigned int hardware_keycode,const unsigned int state);
+  void (CControl::*EvKeyboardKey) (CControl * control, unsigned int key, unsigned int x, unsigned int y, unsigned int mask);
   void (CControl::*PointerIn) (CControl * control);
   void (CControl::*PointerOut) (CControl * control);
   void (CControl::*EvOnDraw) (CControl * control);

@@ -23,7 +23,7 @@ CPWindow1::_EvOnShow(CControl * control)
 
 
 void
-CPWindow1::draw1_EvMouseButtonPress(CControl * control, uint button, uint x, uint y,uint state)
+CPWindow1::draw1_EvMouseButtonPress(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state)
 {
   //code here:)
   mprint(lxT("draw1_EvMouseButtonPress ")+itoa(x)+"  "+itoa(y)+"\n" );
@@ -36,7 +36,7 @@ CPWindow1::draw1_EvMouseButtonPress(CControl * control, uint button, uint x, uin
 
 //add
 void
-CPWindow1::button1_EvMouseButtonClick(CControl * control, uint button, uint x, uint y,uint state)
+CPWindow1::button1_EvMouseButtonClick(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state)
 {
   //code here:)
   mprint(lxT("button1_EvMouseButtonClick\n"));
@@ -48,7 +48,7 @@ CPWindow1::button1_EvMouseButtonClick(CControl * control, uint button, uint x, u
 
 //save to file
 void
-CPWindow1::button2_EvMouseButtonClick(CControl * control, uint button, uint x, uint y,uint state)
+CPWindow1::button2_EvMouseButtonClick(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state)
 {
   //code here:)
   mprint(lxT("button2_EvMouseButtonClick\n"));
@@ -64,7 +64,7 @@ CPWindow1::button2_EvMouseButtonClick(CControl * control, uint button, uint x, u
 
 //clear
 void
-CPWindow1::button3_EvMouseButtonClick(CControl * control, uint button, uint x, uint y,uint state)
+CPWindow1::button3_EvMouseButtonClick(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state)
 {
   //code here:)
   mprint(lxT("button3_EvMouseButtonClick\n"));

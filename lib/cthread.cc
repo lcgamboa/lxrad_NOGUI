@@ -121,7 +121,7 @@ CThread::SetContext (lxStringList context)
 //  CControl::SetContext (context);
   CObject::SetContext (context);
   /*
-  for (uint i = 0; i < context.GetLinesCount (); i++)
+  for (unsigned int i = 0; i < context.GetLinesCount (); i++)
     {
       xml_in (Context.GetLine (i), name, type, value);
       if (name.compare (wxT("EvThreadRun")) == 0)

@@ -84,7 +84,7 @@ CTimer::SetContext (lxStringList context)
 {
   Erase ();
   CControl::SetContext (context);
-  for (uint i = 0; i < context.GetLinesCount (); i++)
+  for (unsigned int i = 0; i < context.GetLinesCount (); i++)
     {
       lxString line = Context.GetLine (i);
       lxString arg;
@@ -103,24 +103,24 @@ CTimer::SetContext (lxStringList context)
 //propiedades
 
 void
-CTimer::SetTime (uint time)
+CTimer::SetTime (unsigned int time)
 {
   Time = time;
 }
 
-uint
+unsigned int
 CTimer::GetTime (void)
 {
   return Time;
 }
 
 void
-CTimer::SetOverTime (uint overtime)
+CTimer::SetOverTime (unsigned int overtime)
 {
   OverTime = overtime;
 }
 
-uint
+unsigned int
 CTimer::GetOverTime (void)
 {
   return OverTime;

@@ -35,8 +35,8 @@ class CHint:public CWindow
 {
 public:
   CLabel string1;
-  void MouseMove1 (CControl * control, uint button, uint x, uint y,
-		       uint state);
+  void MouseMove1 (CControl * control, unsigned int button, unsigned int x, unsigned int y,
+		       unsigned int state);
   CHint (void);
 };
 

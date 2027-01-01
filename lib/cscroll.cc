@@ -235,7 +235,7 @@ CScroll::SetContext (lxStringList context)
 {
   Erase ();
   CControl::SetContext (context);
-  for (uint i = 0; i < context.GetLinesCount (); i++)
+  for (unsigned int i = 0; i < context.GetLinesCount (); i++)
     {
       lxString line = Context.GetLine (i);
       lxString arg;
@@ -362,7 +362,7 @@ CScroll::SetY (int y)
 };
 
 void
-CScroll::SetWidth (uint width)
+CScroll::SetWidth (unsigned int width)
 {
   if (Type == st_vertical)
     {
@@ -378,7 +378,7 @@ CScroll::SetWidth (uint width)
 };
 
 void
-CScroll::SetHeight (uint height)
+CScroll::SetHeight (unsigned int height)
 {
   if (Type == st_horizontal)
     {
@@ -573,8 +573,8 @@ CScroll::mouse_move (vEvent event)
 };
 
 void
-CScroll::ScrollButtonPress (CControl * control, uint button, uint x, uint y,
-			    uint status)
+CScroll::ScrollButtonPress (CControl * control, unsigned int button, unsigned int x, unsigned int y,
+			    unsigned int status)
 {
   Update ();
   if ((FOwner) && (EvMouseButtonPress))
@@ -582,8 +582,8 @@ CScroll::ScrollButtonPress (CControl * control, uint button, uint x, uint y,
 };
 
 void
-CScroll::ScrollButtonRelease (CControl * control, uint button, uint x, uint y,
-			      uint status)
+CScroll::ScrollButtonRelease (CControl * control, unsigned int button, unsigned int x, unsigned int y,
+			      unsigned int status)
 {
   CToolButton *bt;
   CScroll *sc;

@@ -144,7 +144,7 @@ CEdit::SetContext (lxStringList context)
 {
   Erase ();
   CControl::SetContext (context);
-  for (uint i = 0; i < context.GetLinesCount (); i++)
+  for (unsigned int i = 0; i < context.GetLinesCount (); i++)
     {
       lxString line = Context.GetLine (i);
       lxString arg;
@@ -208,7 +208,7 @@ CAlign CEdit::GetAlign (void)
 };
 
 void
-CEdit::SetCursorPos (uint cursorpos)
+CEdit::SetCursorPos (unsigned int cursorpos)
 {
   CursorPos = cursorpos;
   if (((int) Text->GetText ().size () - (int) Text->GetTextMaxDisplay ()) > 0)
@@ -233,7 +233,7 @@ CEdit::SetCursorPos (uint cursorpos)
   Draw ();
 };
 
-uint CEdit::GetCursorPos (void)
+unsigned int CEdit::GetCursorPos (void)
 {
   return CursorPos;
 };
@@ -266,14 +266,14 @@ CEdit::SetY (int y)
 };
 
 void
-CEdit::SetWidth (uint width)
+CEdit::SetWidth (unsigned int width)
 {
   Text->SetWidth (width);
   CControl::SetWidth (width);
 };
 
 void
-CEdit::SetHeight (uint height)
+CEdit::SetHeight (unsigned int height)
 {
   Text->SetHeight (height);
   CControl::SetHeight (height);

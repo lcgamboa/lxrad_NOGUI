@@ -69,14 +69,14 @@ public:
   void DeleteItems (bool clean=true);
   void SetX (int x);
   void SetY (int y);
-  void SetWidth (uint width);
-  void SetHeight (uint height);
+  void SetWidth (unsigned int width);
+  void SetHeight (unsigned int height);
   void SetShowSelection (bool show);
   bool GetShowSelection (void);
   //eventos
   void ScrollOnChangePosition (CControl * scroll);
-  void ScrollOnButtonPress (CControl * control, const uint button, const uint x, const uint y,const uint state);
-  void ItemButtonPress (CControl * control, const uint button, const uint x, const uint y, const uint state);
+  void ScrollOnButtonPress (CControl * control, const unsigned int button, const unsigned int x, const unsigned int y,const unsigned int state);
+  void ItemButtonPress (CControl * control, const unsigned int button, const unsigned int x, const unsigned int y, const unsigned int state);
   void button_press (vEvent event);
   void key_press (vEvent event);
   void focus_in (void);

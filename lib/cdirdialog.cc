@@ -119,24 +119,24 @@ CDirDialog::DestroyChilds (void)
 }
 
 void
-CDirDialog::ButtonRelease1 (CControl * control, uint button, uint x, uint y,
-                             uint state)
+CDirDialog::ButtonRelease1 (CControl * control, unsigned int button, unsigned int x, unsigned int y,
+                             unsigned int state)
 {
  HideExclusive ();
  Result = true;
 }
 
 void
-CDirDialog::ButtonRelease2 (CControl * control, uint button, uint x, uint y,
-                             uint state)
+CDirDialog::ButtonRelease2 (CControl * control, unsigned int button, unsigned int x, unsigned int y,
+                             unsigned int state)
 {
  HideExclusive ();
  Result = false;
 }
 
 void
-CDirDialog::ButtonRelease3 (CControl * control, uint button, uint x, uint y,
-                             uint state)
+CDirDialog::ButtonRelease3 (CControl * control, unsigned int button, unsigned int x, unsigned int y,
+                             unsigned int state)
 {
  lxString texto = "untitled";
  if (Input ("Dir Name:", texto))
@@ -152,8 +152,8 @@ CDirDialog::ButtonRelease3 (CControl * control, uint button, uint x, uint y,
 }
 
 void
-CDirDialog::ButtonRelease4 (CControl * control, uint button, uint x, uint y,
-                             uint state)
+CDirDialog::ButtonRelease4 (CControl * control, unsigned int button, unsigned int x, unsigned int y,
+                             unsigned int state)
 {
  if (Dialog ("Remove " + edit1.GetText () + " ?"))
   if (unlink (edit1.GetText ().c_str ()) != 0)
@@ -230,7 +230,7 @@ CDirDialog::SetContext (lxStringList context)
  Erase ();
  CControl::SetContext (context);
  /*
- for (uint i = 0; i < context.GetLinesCount (); i++)
+ for (unsigned int i = 0; i < context.GetLinesCount (); i++)
    {
      lxString line = Context.GetLine (i);
      lxString arg;

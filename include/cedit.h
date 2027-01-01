@@ -41,11 +41,11 @@ public:
 class CEdit:public CControl
 {
 protected:
-  uint MaxLenght;
+  unsigned int MaxLenght;
   char PrevKey;
   CLabel *Text;
   CCursor *Cursor;
-  uint CursorPos;
+  unsigned int CursorPos;
   bool ReadOnly;
 public:
     CEdit (void);
@@ -60,16 +60,16 @@ public:
   virtual lxString GetText (void);
   void SetX (int x);
   void SetY (int y);
-  void SetWidth (uint width);
-  void SetHeight (uint height);
+  void SetWidth (unsigned int width);
+  void SetHeight (unsigned int height);
   void SetReadOnly (bool r);
   bool GetReadOnly (void);
   void SetMaxLenght (int l);
   int GetMaxLenght (void);
   void SetAlign (CAlign align);
   CAlign GetAlign (void);
-  virtual void SetCursorPos (uint cursorpos);
-  uint GetCursorPos (void);
+  virtual void SetCursorPos (unsigned int cursorpos);
+  unsigned int GetCursorPos (void);
   void SetPrevKey (char prevkey);
   char GetPrevKey (void);
   //eventos

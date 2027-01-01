@@ -49,7 +49,7 @@ CHint::CHint (void)
 };
 
 void
-CHint::MouseMove1 (CControl * control,uint button, uint x, uint y, uint state)
+CHint::MouseMove1 (CControl * control,unsigned int button, unsigned int x, unsigned int y, unsigned int state)
 {
   HideExclusive ();
 };

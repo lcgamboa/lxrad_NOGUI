@@ -81,7 +81,7 @@ CCheckBox::SetContext(lxStringList context)
 {
  Erase ();
  CControl::SetContext (context);
- for (uint i = 0; i < context.GetLinesCount (); i++)
+ for (unsigned int i = 0; i < context.GetLinesCount (); i++)
   {
    lxString line = Context.GetLine (i);
    lxString arg;
@@ -123,14 +123,14 @@ CCheckBox::GetText(void)
 };
 
 void
-CCheckBox::SetWidth(uint width)
+CCheckBox::SetWidth(unsigned int width)
 {
  Text->SetWidth (width - 10);
  CControl::SetWidth (width);
 };
 
 void
-CCheckBox::SetHeight(uint height)
+CCheckBox::SetHeight(unsigned int height)
 {
  Text->SetHeight (height);
  CControl::SetHeight (height);

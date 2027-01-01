@@ -184,7 +184,7 @@ CWindow::WDestroy (void)
 {
   Hide ();
   on_destroy ();
-  if ((CanDestroy) || (this == Application->GetAWindow ((uint) 0)))
+  if ((CanDestroy) || (this == Application->GetAWindow ((unsigned int) 0)))
     {
       Destroy ();
       WPaint.Destroy ();
@@ -404,7 +404,7 @@ CWindow::SetContext (lxStringList context)
 {
   Erase ();
   CControl::SetContext (context);
-  for (uint i = 0; i < context.GetLinesCount (); i++)
+  for (unsigned int i = 0; i < context.GetLinesCount (); i++)
     {
       lxString line = Context.GetLine (i);
       lxString arg;
@@ -513,24 +513,24 @@ CWindow::GetCanDestroy (void)
 }
 
 void
-CWindow::SetXMouse (uint x)
+CWindow::SetXMouse (unsigned int x)
 {
   XMouse = x;
 }
 
-uint
+unsigned int
 CWindow::GetXMouse (void)
 {
   return XMouse;
 }
 
 void
-CWindow::SetYMouse (uint y)
+CWindow::SetYMouse (unsigned int y)
 {
   YMouse = y;
 }
 
-uint
+unsigned int
 CWindow::GetYMouse (void)
 {
   return YMouse;
@@ -597,13 +597,13 @@ CWindow::SetY (int y)
 }
 
 void
-CWindow::SetWidth (uint width)
+CWindow::SetWidth (unsigned int width)
 {
   CControl::SetWidth (width);
 }
 
 void
-CWindow::SetHeight (uint height)
+CWindow::SetHeight (unsigned int height)
 {
   CControl::SetHeight (height);
 }
@@ -622,13 +622,13 @@ CWindow::GetClientHeight(void)
 }
 
 void
-CWindow::SetClientWidth (uint width)
+CWindow::SetClientWidth (unsigned int width)
 {
   CControl::SetWidth (width);
 }
 
 void
-CWindow::SetClientHeight (uint height)
+CWindow::SetClientHeight (unsigned int height)
 {
   CControl::SetHeight (height);
 }

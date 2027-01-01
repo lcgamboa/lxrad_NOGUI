@@ -50,8 +50,8 @@ public:
   void WriteImgToFile (lxString filename);
   int Create (CControl * control);
   void Destroy (void);
-  void SetWidth (uint Width);
-  void SetHeight (uint height);
+  void SetWidth (unsigned int Width);
+  void SetHeight (unsigned int height);
   bool GetTransparent (void);
   void SetTransparent (bool);
   lxStringList GetContext (void);

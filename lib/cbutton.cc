@@ -98,7 +98,7 @@ CButton::SetContext (lxStringList context)
   Erase ();
   lxString name, type, value;
   CControl::SetContext (context);
-  for (uint i = 0; i < context.GetLinesCount (); i++)
+  for (unsigned int i = 0; i < context.GetLinesCount (); i++)
     {
       xml_in (Context.GetLine (i), name, type, value);
       if (name.compare (lxT("Text")) == 0)
@@ -135,14 +135,14 @@ lxString CButton::GetText (void)
 };
 
 void
-CButton::SetWidth (uint width)
+CButton::SetWidth (unsigned int width)
 {
   Text->SetWidth (width);
   CControl::SetWidth (width);
 };
 
 void
-CButton::SetHeight (uint height)
+CButton::SetHeight (unsigned int height)
 {
   Text->SetHeight (height);
   CControl::SetHeight (height);

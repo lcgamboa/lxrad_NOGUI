@@ -89,8 +89,8 @@ CComboDialog::listchange1 (CList * list)
 };
 
 void
-CComboDialog::buttonpress1 (CControl * control, uint key, uint x, uint y,
-			    uint mask)
+CComboDialog::buttonpress1 (CControl * control, unsigned int key, unsigned int x, unsigned int y,
+			    unsigned int mask)
 {
   HideExclusive ();
 };

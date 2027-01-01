@@ -65,8 +65,8 @@ public:
   void SetReadOnly (bool r);
   bool GetReadOnly (void);
   //eventos
-  void EditKeyPress (CControl * control, const uint key, const uint hk, uint mask);
-  void TButtonPress (CControl * control, uint button, uint x, uint y,uint state);
+  void EditKeyPress (CControl * control, const unsigned int key, const unsigned int hk, unsigned int mask);
+  void TButtonPress (CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
   
   void combo_change (void);
   

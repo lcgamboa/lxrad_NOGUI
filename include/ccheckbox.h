@@ -49,8 +49,8 @@ public:
   bool GetCheck (void);
   void SetText (lxString t);
   lxString GetText (void);
-  void SetWidth (uint width);
-  void SetHeight (uint height);
+  void SetWidth (unsigned int width);
+  void SetHeight (unsigned int height);
   void SetAlign (CAlign align);
   CAlign GetAlign (void);
   //events

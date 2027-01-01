@@ -26,10 +26,6 @@
 #ifndef MSTRING
 #define MSTRING
 
-#ifdef _WIN_
-typedef unsigned int uint;
-#endif
-
 #include<stdio.h>
 #include<stdlib.h>
 #include<string.h>
@@ -109,9 +105,9 @@ public:
   bool AppendToFile (lxString fname);
     lxStringList & operator = (const lxStringList & list);
   //propiedades
-  lxString GetLine (uint linen) const;
-  void SetLine (lxString line, uint linen);
-  uint GetLinesCount (void) const;
+  lxString GetLine (unsigned int linen) const;
+  void SetLine (lxString line, unsigned int linen);
+  unsigned int GetLinesCount (void) const;
 };
 
 
@@ -137,13 +133,13 @@ public:
   void Create ();
   void Clear ();
   void AddLine (string line);
-  void InsertLine (string line, uint linen);
-  void DelLine (uint linen);
+  void InsertLine (string line, unsigned int linen);
+  void DelLine (unsigned int linen);
   bool LoadFromFile (string fname);
   bool SaveToFile (string fname);
   //propiedades
-  string GetLine (uint linen) const;
-  void SetLine (string line, uint linen);
+  string GetLine (unsigned int linen) const;
+  void SetLine (string line, unsigned int linen);
   unsigned int GetLinesCount (void) const;
 };
 #endif
@@ -151,13 +147,13 @@ lxString xml_out (lxString name, lxString type, lxString value);
 void xml_in (lxString data, lxString & name, lxString & type, lxString & value);
 
 lxString eqparse (lxString & str, lxString & arg);
-lxString strndel (const lxString & str, uint n);
-lxString strnadd (const lxString & str, char c, uint n);
+lxString strndel (const lxString & str, unsigned int n);
+lxString strnadd (const lxString & str, char c, unsigned int n);
 int atoi (const lxString & str);
 float atof (const lxString & str);
 bool atob (const lxString & str);
 lxString itoa (int n, const lxString & format = "%i");
-lxString itoa (uint n, const lxString & format = "%u");
+lxString itoa (unsigned int n, const lxString & format = "%u");
 lxString ftoa (float f, const lxString & format = "%f");
 lxString btoa (bool b);
 

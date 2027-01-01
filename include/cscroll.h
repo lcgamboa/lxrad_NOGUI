@@ -41,14 +41,14 @@ class CScroll:public CControl
 protected:
   int Position;
   int Range;
-  uint Size;
+  unsigned int Size;
   bool Move;
   scrolltype Type;
   CToolButton *button1, *button2;
-  void ScrollButtonPress (CControl * control, const uint button, const uint x, const uint y,
-			  const uint state);
-  void ScrollButtonRelease (CControl * control, const uint button, const uint x, const uint y,
-			    const uint state);
+  void ScrollButtonPress (CControl * control, const unsigned int button, const unsigned int x, const unsigned int y,
+			  const unsigned int state);
+  void ScrollButtonRelease (CControl * control, const unsigned int button, const unsigned int x, const unsigned int y,
+			    const unsigned int state);
 public:
     CScroll (void);
    ~CScroll (void);
@@ -63,8 +63,8 @@ public:
   int GetRange (void);
   void SetX (int x);
   void SetY (int y);
-  void SetWidth (uint width);
-  void SetHeight (uint height);
+  void SetWidth (unsigned int width);
+  void SetHeight (unsigned int height);
   void SetType (scrolltype type);
   //eventos
   void pointer_out (void);

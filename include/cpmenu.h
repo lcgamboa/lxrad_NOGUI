@@ -37,8 +37,8 @@ private:
   lxString MenuItems;	  
   CItemMenu IMenu;
 public:
-  uint NextItemX;
-  uint NextItemY;
+  unsigned int NextItemX;
+  unsigned int NextItemY;
   CPMenu(void);
 //   ~CPMenu (void);
   void Draw (void);

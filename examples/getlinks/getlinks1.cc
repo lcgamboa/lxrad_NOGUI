@@ -9,7 +9,7 @@ CPWindow1 Window1;
 //Implementation
 
 void
-CPWindow1::button1_EvMouseButtonClick(CControl * control, uint button, uint x, uint y,uint state)
+CPWindow1::button1_EvMouseButtonClick(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state)
 {
   if(filedialog1.Run())
   {
@@ -65,7 +65,7 @@ CPWindow1::button1_EvMouseButtonClick(CControl * control, uint button, uint x, u
 };
 
 void
-CPWindow1::button2_EvMouseButtonClick(CControl * control, uint button, uint x, uint y,uint state)
+CPWindow1::button2_EvMouseButtonClick(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state)
 {
   if(filedialog1.Run())
   {
@@ -74,7 +74,7 @@ CPWindow1::button2_EvMouseButtonClick(CControl * control, uint button, uint x, u
 };
 
 void
-CPWindow1::button3_EvMouseButtonClick(CControl * control, uint button, uint x, uint y,uint state)
+CPWindow1::button3_EvMouseButtonClick(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state)
 {
     String cmd;	
     String file;
@@ -109,7 +109,7 @@ CPWindow1::button3_EvMouseButtonClick(CControl * control, uint button, uint x, u
 };
 
 void
-CPWindow1::button4_EvMouseButtonClick(CControl * control, uint button, uint x, uint y,uint state)
+CPWindow1::button4_EvMouseButtonClick(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state)
 {
   list1.DeleteItem(list1.GetSelectedItemN());
 };

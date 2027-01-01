@@ -89,7 +89,7 @@ CMenu::GetContext (void)
   CControl::GetContext ();
   Context.AddLine ("MenuItems=" + GetMenuItems() + ";MenuItems");
   
-  for (uint i = 0; i < Context.GetLinesCount(); i++)
+  for (unsigned int i = 0; i < Context.GetLinesCount(); i++)
   {
   if(Context.GetLine(i).find("PopupMenu") == 0)
     Context.DelLine(i);
@@ -102,7 +102,7 @@ CMenu::SetContext (lxStringList context)
 {
   Erase ();
   CControl::SetContext (context);
-  for (uint i = 0; i < context.GetLinesCount (); i++)
+  for (unsigned int i = 0; i < context.GetLinesCount (); i++)
     {
       lxString line = Context.GetLine (i);
       lxString arg;

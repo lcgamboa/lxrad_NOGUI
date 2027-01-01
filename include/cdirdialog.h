@@ -64,10 +64,10 @@ public:
   int GetType(void);
   //eventos
   void (CControl::*EvOnClose) (int retId);
-  void ButtonRelease1 (CControl * control, uint button, uint x, uint y, uint state);
-  void ButtonRelease2 (CControl * control, uint button, uint x, uint y, uint state);
-  void ButtonRelease3 (CControl * control, uint button, uint x, uint y, uint state);
-  void ButtonRelease4 (CControl * control, uint button, uint x, uint y, uint state);
+  void ButtonRelease1 (CControl * control, unsigned int button, unsigned int x, unsigned int y, unsigned int state);
+  void ButtonRelease2 (CControl * control, unsigned int button, unsigned int x, unsigned int y, unsigned int state);
+  void ButtonRelease3 (CControl * control, unsigned int button, unsigned int x, unsigned int y, unsigned int state);
+  void ButtonRelease4 (CControl * control, unsigned int button, unsigned int x, unsigned int y, unsigned int state);
   void ListOnFileSelected (CFileList * flist);
 };
 

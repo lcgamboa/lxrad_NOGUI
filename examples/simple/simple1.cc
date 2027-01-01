@@ -31,7 +31,7 @@ CPWindow1 Window1;
 
 //Implementation
 void
-CPWindow1::button1_EvMouseButtonPress(CControl * control, uint button, uint x, uint y,uint state)
+CPWindow1::button1_EvMouseButtonPress(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state)
 {
 //Add
   label1.SetText(lxT("+"));
@@ -39,7 +39,7 @@ CPWindow1::button1_EvMouseButtonPress(CControl * control, uint button, uint x, u
 };
 
 void
-CPWindow1::button2_EvMouseButtonPress(CControl * control, uint button, uint x, uint y,uint state)
+CPWindow1::button2_EvMouseButtonPress(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state)
 {
 //Sub
   label1.SetText(lxT("-"));
@@ -47,7 +47,7 @@ CPWindow1::button2_EvMouseButtonPress(CControl * control, uint button, uint x, u
 };
 
 void
-CPWindow1::button3_EvMouseButtonPress(CControl * control, uint button, uint x, uint y,uint state)
+CPWindow1::button3_EvMouseButtonPress(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state)
 {
 //Mul
   label1.SetText(lxT("*"));
@@ -55,7 +55,7 @@ CPWindow1::button3_EvMouseButtonPress(CControl * control, uint button, uint x, u
 };
 
 void
-CPWindow1::button4_EvMouseButtonPress(CControl * control, uint button, uint x, uint y,uint state)
+CPWindow1::button4_EvMouseButtonPress(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state)
 {
 //Div
   label1.SetText(lxT("/"));
@@ -63,13 +63,13 @@ CPWindow1::button4_EvMouseButtonPress(CControl * control, uint button, uint x, u
 };
 
 void
-CPWindow1::button5_EvMouseButtonPress(CControl * control, uint button, uint x, uint y,uint state)
+CPWindow1::button5_EvMouseButtonPress(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state)
 {
   Window1.WDestroy();
 };
 
 void
-CPWindow1::_EvMouseButtonPress(CControl * control, uint button, uint x, uint y,uint state)
+CPWindow1::_EvMouseButtonPress(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state)
 {
  Message(lxT("You clicked in the Window!"));
 };

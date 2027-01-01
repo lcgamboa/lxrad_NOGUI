@@ -163,7 +163,7 @@ CList::SetContext (lxStringList context)
 {
   Erase ();
   CControl::SetContext (context);
-  for (uint i = 0; i < context.GetLinesCount (); i++)
+  for (unsigned int i = 0; i < context.GetLinesCount (); i++)
     {
       lxString line = Context.GetLine (i);
       lxString arg;
@@ -197,7 +197,7 @@ lxString
 CList::GetItems (void)
 {
   lxString list = "";
-  for (uint c = 0; c < ItemsList.GetLinesCount (); c++)
+  for (unsigned int c = 0; c < ItemsList.GetLinesCount (); c++)
     {
       list += ItemsList.GetLine (c) + ",";
     }
@@ -266,7 +266,7 @@ void
 CList::SetSelectedItem (lxString item)
 {
 
-  for (uint c = 0; c < ItemsList.GetLinesCount (); c++)
+  for (unsigned int c = 0; c < ItemsList.GetLinesCount (); c++)
     {
       if (ItemsList.GetLine (c).compare (item) == 0)
 	{
@@ -285,7 +285,7 @@ CList::SetSelectedItem (lxString item)
 int
 CList::GetSelectedItemN (void)
 {
-  if (((uint) (SelectedItem) < ItemsList.GetLinesCount ()))
+  if (((unsigned int) (SelectedItem) < ItemsList.GetLinesCount ()))
     {
       return SelectedItem;
     }
@@ -297,7 +297,7 @@ CList::GetSelectedItemN (void)
 
 lxString CList::GetSelectedItem (void)
 {
-  if (((uint) (SelectedItem) < ItemsList.GetLinesCount ()))
+  if (((unsigned int) (SelectedItem) < ItemsList.GetLinesCount ()))
     {
       return ItemsList.GetLine (SelectedItem);
     }
@@ -366,7 +366,7 @@ CList::SetY (int y)
 }
 
 void
-CList::SetWidth (uint width)
+CList::SetWidth (unsigned int width)
 {
   if (ItemsCount >= 0)
     {
@@ -378,7 +378,7 @@ CList::SetWidth (uint width)
 }
 
 void
-CList::SetHeight (uint height)
+CList::SetHeight (unsigned int height)
 {
   Scroll->SetHeight (height);
   CControl::SetHeight (height);
@@ -413,7 +413,7 @@ bool CList::GetShowSelection (void)
 //eventos
 
 void
-CList::ScrollOnButtonPress (CControl * control,const uint button,const uint x,const uint y,const uint state)
+CList::ScrollOnButtonPress (CControl * control,const unsigned int button,const unsigned int x,const unsigned int y,const unsigned int state)
 {
   Update ();
 }
@@ -425,7 +425,7 @@ CList::ScrollOnChangePosition (CControl * scroll)
 }
 
 void
-CList::ItemButtonPress (CControl * control,const uint button,const uint x,const uint y,const uint state)
+CList::ItemButtonPress (CControl * control,const unsigned int button,const unsigned int x,const unsigned int y,const unsigned int state)
 {
   if (ShowSelection)
     {

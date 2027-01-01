@@ -24,17 +24,17 @@ class CPWindow1:public CPWindow
   CButton button10;
   CButton button11;
   /*#Events*/
-  void button1_EvMouseButtonPress(CControl * control, uint button, uint x, uint y,uint state);
-  void button2_EvMouseButtonPress(CControl * control, uint button, uint x, uint y,uint state);
-  void button3_EvMouseButtonPress(CControl * control, uint button, uint x, uint y,uint state);
-  void button4_EvMouseButtonPress(CControl * control, uint button, uint x, uint y,uint state);
-  void button5_EvMouseButtonPress(CControl * control, uint button, uint x, uint y,uint state);
-  void button6_EvMouseButtonPress(CControl * control, uint button, uint x, uint y,uint state);
-  void button7_EvMouseButtonPress(CControl * control, uint button, uint x, uint y,uint state);
-  void button8_EvMouseButtonPress(CControl * control, uint button, uint x, uint y,uint state);
-  void button9_EvMouseButtonPress(CControl * control, uint button, uint x, uint y,uint state);
-  void button10_EvMouseButtonPress(CControl * control, uint button, uint x, uint y,uint state);
-  void button11_EvMouseButtonPress(CControl * control, uint button, uint x, uint y,uint state);
+  void button1_EvMouseButtonPress(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
+  void button2_EvMouseButtonPress(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
+  void button3_EvMouseButtonPress(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
+  void button4_EvMouseButtonPress(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
+  void button5_EvMouseButtonPress(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
+  void button6_EvMouseButtonPress(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
+  void button7_EvMouseButtonPress(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
+  void button8_EvMouseButtonPress(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
+  void button9_EvMouseButtonPress(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
+  void button10_EvMouseButtonPress(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
+  void button11_EvMouseButtonPress(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
 
   /*#Others*/
   CPWindow1(void);

@@ -192,7 +192,7 @@ CLabel::CalcVirtual(void)
  if (Win == NULL)
   return;
 
- uint TextWidth2 = 0;
+ unsigned int TextWidth2 = 0;
  int xo = 0;
  bool mux = false;
 
@@ -259,7 +259,7 @@ void
 CLabel::SwapVirtual(void)
 {
  int x, y;
- uint w, h;
+ unsigned int w, h;
 
  x = X;
  y = Y;
@@ -300,7 +300,7 @@ CLabel::SetContext(lxStringList context)
  lxString name, type, value;
 
  CControl::SetContext (context);
- for (uint i = 0; i < context.GetLinesCount (); i++)
+ for (unsigned int i = 0; i < context.GetLinesCount (); i++)
   {
    xml_in (Context.GetLine (i), name, type, value);
    if (name.compare (lxT ("Text")) == 0)
@@ -339,31 +339,31 @@ CLabel::GetAlign(void)
  return Align;
 }
 
-uint
+unsigned int
 CLabel::GetTextWidth(void)
 {
  return 10;
 }
 
-uint
+unsigned int
 CLabel::GetTextAsc(void)
 {
  return 0;
 }
 
-uint
+unsigned int
 CLabel::GetTextDes(void)
 {
  return 0;
 }
 
-uint
+unsigned int
 CLabel::GetTextHeight(void)
 {
  return GetTextAsc () + GetTextDes ();
 }
 
-uint
+unsigned int
 CLabel::GetTextMaxDisplay(void)
 {
  return TextMaxDisplay;
@@ -394,20 +394,20 @@ CLabel::button_release (XEvent event)
 }
  */
 
-uint
+unsigned int
 CLabel::GetTextPosition(void)
 {
  return TextPosition;
 }
 
-uint
+unsigned int
 CLabel::GetTextPointer(void)
 {
  return TextPointer;
 }
 
 void
-CLabel::SetTextPointer(uint pointer)
+CLabel::SetTextPointer(unsigned int pointer)
 {
  if (pointer <= Text.size ())
   TextPointer = pointer;

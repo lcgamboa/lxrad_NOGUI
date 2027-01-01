@@ -199,7 +199,7 @@ CCombo::SetContext (lxStringList context)
  Erase ();
 
  CControl::SetContext (context);
- for (uint i = 0; i < context.GetLinesCount (); i++)
+ for (unsigned int i = 0; i < context.GetLinesCount (); i++)
   {
    xml_in (Context.GetLine (i), name, type, value);
    if (name.compare (lxT ("Text")) == 0)
@@ -241,14 +241,14 @@ CCombo::GetItems (void)
 
 //events
 void
-CCombo::EditKeyPress (CControl * control, const uint key, const uint hk,  uint mask)
+CCombo::EditKeyPress (CControl * control, const unsigned int key, const unsigned int hk,  unsigned int mask)
 {
   Update ();
 };
 
 void
-CCombo::TButtonPress (CControl * control, uint button, uint x, uint y,
-		      uint state)
+CCombo::TButtonPress (CControl * control, unsigned int button, unsigned int x, unsigned int y,
+		      unsigned int state)
 {
   int wx=x, wy=y;
 

@@ -43,7 +43,7 @@ eqparse(lxString & str, lxString & arg)
 }
 
 lxString
-strndel(const lxString & str, uint n)
+strndel(const lxString & str, unsigned int n)
 {
  lxString temp;
  temp = str;
@@ -53,7 +53,7 @@ strndel(const lxString & str, uint n)
 }
 
 lxString
-strnadd(const lxString & str, char c, uint n)
+strnadd(const lxString & str, char c, unsigned int n)
 {
  //FIXME substr	
  lxString temp;
@@ -93,7 +93,7 @@ itoa(int n, const lxString & format)
 }
 
 lxString
-itoa(uint n, const lxString & format)
+itoa(unsigned int n, const lxString & format)
 {
  char temp[200];
  sprintf (temp, format.c_str (), n);
@@ -124,7 +124,7 @@ uppercase(const lxString & str)
 {
  char *buf = new char[str.length () + 1];
  strcpy (buf, str.c_str ());
- for (uint i = 0; i < str.length (); i++)
+ for (unsigned int i = 0; i < str.length (); i++)
   buf[i] = toupper (buf[i]);
  lxString r (buf);
  delete[] buf;
@@ -136,7 +136,7 @@ lowercase(const lxString & str)
 {
  char *buf = new char[str.length () + 1];
  strcpy (buf, str.c_str ());
- for (uint i = 0; i < str.length (); i++)
+ for (unsigned int i = 0; i < str.length (); i++)
   buf[i] = tolower (buf[i]);
  lxString r (buf);
  delete[]buf;
@@ -305,7 +305,7 @@ lxString::compare(const lxString & str) const
   return -1;
 }
 
-uint
+unsigned int
 lxString::size(void) const
 {
  if (Str != NULL)
@@ -314,7 +314,7 @@ lxString::size(void) const
   return 0;
 }
 
-uint
+unsigned int
 lxString::length(void) const
 {
  if (Str != NULL)
@@ -324,7 +324,7 @@ lxString::length(void) const
 }
 
 int
-lxString::erase(uint start, int num = 1)
+lxString::erase(unsigned int start, int num = 1)
 {
  if (start + num <= length ())
   {
@@ -342,7 +342,7 @@ lxString::erase(uint start, int num = 1)
 }
 
 lxString
-lxString::substr(uint start, uint len) const
+lxString::substr(unsigned int start, unsigned int len) const
 {
  if (start < length ())
   {
@@ -362,7 +362,7 @@ lxString::substr(uint start, uint len) const
 }
 
 int
-lxString::copy(char *str, uint sz) const
+lxString::copy(char *str, unsigned int sz) const
 {
  if (Str)
   {
@@ -409,7 +409,7 @@ strrstr(const char *str1, const char *str2)
  char *temp = NULL;
  char *temp1 = NULL;
  char *temp2 = NULL;
- uint c = 0;
+ unsigned int c = 0;
 
 
  if ((str1 != NULL)&&(str2 != NULL))
@@ -764,7 +764,7 @@ lxString & lxString::operator+=(const char &str)
 }
 
 char &
-lxString::operator[](const uint & index)
+lxString::operator[](const unsigned int & index)
 {
  //  if((Str)&&(index <= length()))
  return Str[index];
@@ -835,7 +835,7 @@ lxStringList::lxStringList(const lxStringList & list)
 {
  Lines = NULL;
  LinesCount = -1;
- for (uint c = 0; c < list.GetLinesCount (); c++)
+ for (unsigned int c = 0; c < list.GetLinesCount (); c++)
   {
    AddLine (list.GetLine (c));
   }
@@ -855,7 +855,7 @@ void
 lxStringList::Create() { }
 
 lxString
-lxStringList::GetLine(uint linen) const
+lxStringList::GetLine(unsigned int linen) const
 {
  if ((int) linen <= LinesCount)
   return Lines[linen];
@@ -864,7 +864,7 @@ lxStringList::GetLine(uint linen) const
 }
 
 void
-lxStringList::SetLine(lxString line, uint linen)
+lxStringList::SetLine(lxString line, unsigned int linen)
 {
  Lines[linen] = line;
 }
@@ -953,11 +953,11 @@ lxStringList::Append(const lxString line)
 }
 
 void
-lxStringList::InsertLine(lxString line, uint linen)
+lxStringList::InsertLine(lxString line, unsigned int linen)
 {
  LinesCount++;
  lxString *ALines = new lxString[(unsigned int)LinesCount + 1];
- for (uint c = 0; c < linen; c++)
+ for (unsigned int c = 0; c < linen; c++)
   ALines[c] = Lines[c];
  ALines[linen] = line;
  for (int c = linen + 1; c <= LinesCount; c++)
@@ -967,7 +967,7 @@ lxStringList::InsertLine(lxString line, uint linen)
  Lines = ALines;
 }
 
-uint
+unsigned int
 lxStringList::GetLinesCount(void) const
 {
  return LinesCount + 1;
@@ -1064,7 +1064,7 @@ lxStringList & lxStringList::operator=(const lxStringList & list)
     {
      Lines = NULL;
      LinesCount = -1;
-     for (uint c = 0; c < list.GetLinesCount (); c++)
+     for (unsigned int c = 0; c < list.GetLinesCount (); c++)
       {
        AddLine (list.GetLine (c));
       }
@@ -1085,7 +1085,7 @@ lxStringList::lxStringList(void) { }
 
 lxStringList::lxStringList(const lxStringList & list)
 {
- for (uint c = 0; c <= list.GetLinesCount (); c++)
+ for (unsigned int c = 0; c <= list.GetLinesCount (); c++)
   {
    AddLine (list.GetLine (c));
   }
@@ -1100,21 +1100,21 @@ void
 lxStringList::Create() { }
 
 lxString
-lxStringList::GetLine(uint linen) const
+lxStringList::GetLine(unsigned int linen) const
 {
  list < string > List2 (List);
  list < string >::iterator itList2;
  itList2 = List2.begin ();
- for (uint a = 0; a < linen; a++)
+ for (unsigned int a = 0; a < linen; a++)
   itList2++;
  return *itList2;
 }
 
 void
-lxStringList::SetLine(string line, uint linen)
+lxStringList::SetLine(string line, unsigned int linen)
 {
  itList = List.begin ();
- for (uint a = 0; a < linen; a++)
+ for (unsigned int a = 0; a < linen; a++)
   itList++;
  *itList = line;
 }
@@ -1132,10 +1132,10 @@ lxStringList::AddLine(string line)
 }
 
 void
-lxStringList::InsertLine(string line, uint linen)
+lxStringList::InsertLine(string line, unsigned int linen)
 {
  itList = List.begin ();
- for (uint a = 0; a < linen; a++)
+ for (unsigned int a = 0; a < linen; a++)
   itList++;
  List.insert (itList, line);
 }
@@ -1147,10 +1147,10 @@ lxStringList::GetLinesCount(void) const
 }
 
 void
-lxStringList::DelLine(uint linen)
+lxStringList::DelLine(unsigned int linen)
 {
  itList = List.begin ();
- for (uint a = 0; a < linen; a++)
+ for (unsigned int a = 0; a < linen; a++)
   itList++;
  List.erase (itList);
 }

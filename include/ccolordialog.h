@@ -54,7 +54,7 @@ public:
   void SetColorName (lxString cname);
   lxColor GetColor (void);
   void SetColor (lxColor c);
-  void SetColor (uint r, uint g, uint b);
+  void SetColor (unsigned int r, unsigned int g, unsigned int b);
   lxStringList GetContext (void);
   void SetContext (lxStringList context);
   //eventos

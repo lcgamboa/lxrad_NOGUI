@@ -128,16 +128,16 @@ CPaint::Rectangle (int x, int y, int w, int h)
 }
 
 void
-CPaint::Frame (int x, int y, int w, int h, uint wb)
+CPaint::Frame (int x, int y, int w, int h, unsigned int wb)
 {
 
 };
 
 void
-CPaint::LowerFrame (int x, int y, int w, int h, uint wb)
+CPaint::LowerFrame (int x, int y, int w, int h, unsigned int wb)
 {
   XColor OldPen;
-  for (uint c = 0; c < wb; c++)
+  for (unsigned int c = 0; c < wb; c++)
     {
       OldPen = Pen.GetFgColor ();
       Pen.SetColor (ColorByName ("gray35"));
@@ -158,10 +158,10 @@ CPaint::LowerFrame (int x, int y, int w, int h, uint wb)
 
 
 void
-CPaint::RaiserFrame (int x, int y, int w, int h, uint wb)
+CPaint::RaiserFrame (int x, int y, int w, int h, unsigned int wb)
 {
   XColor OldPen;
-  for (uint c = 0; c < wb; c++)
+  for (unsigned int c = 0; c < wb; c++)
     {
       OldPen = Pen.GetFgColor ();
       Pen.SetColor (ColorByName ("gray96"));

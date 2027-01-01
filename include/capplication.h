@@ -80,7 +80,7 @@ public:
   bool GetExit (void);
   //propiedades
   int GetAWindowCount (void);
-  CWindow *GetAWindow (uint window);
+  CWindow *GetAWindow (unsigned int window);
   void SetTag (int x);
   int GetTag ();
   lxString GetTitle ();

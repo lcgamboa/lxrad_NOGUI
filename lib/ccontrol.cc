@@ -509,8 +509,8 @@ lxStringList CControl::GetContext (void)
  //propierties
   Context.AddLine (xml_out (lxT("X"), lxT("int"), itoa (GetX ())));
   Context.AddLine (xml_out (lxT("Y"), lxT("int"), itoa (GetY ())));
-  Context.AddLine (xml_out (lxT("Width"), lxT("uint"), itoa (GetWidth ())));
-  Context.AddLine (xml_out (lxT("Height"), lxT("uint"), itoa (GetHeight ())));
+  Context.AddLine (xml_out (lxT("Width"), lxT("unsigned int"), itoa (GetWidth ())));
+  Context.AddLine (xml_out (lxT("Height"), lxT("unsigned int"), itoa (GetHeight ())));
   Context.AddLine (xml_out (lxT("Hint"), lxT("String"), GetHint ()));
   Context.AddLine (xml_out (lxT("Enable"), lxT("bool"), itoa (GetEnable ())));
   Context.AddLine (xml_out (lxT("Visible"), lxT("bool"), itoa (GetVisible ())));
@@ -545,7 +545,7 @@ CControl::SetContext (lxStringList context)
   lxString name, type, value;
 
   CObject::SetContext (context);
-  for (uint i = 0; i < context.GetLinesCount (); i++)
+  for (unsigned int i = 0; i < context.GetLinesCount (); i++)
     {
       xml_in (Context.GetLine (i), name, type, value);
      
@@ -727,12 +727,12 @@ lxString CControl::GetFontName (void)
 }
 
 void
-CControl::SetFontSize (uint size)
+CControl::SetFontSize (unsigned int size)
 {
   FontSize = size;
 }
 
-uint
+unsigned int
 CControl::GetFontSize (void)
 {
   return FontSize;
@@ -831,7 +831,7 @@ CControl::GetRY (void)
 }
 
 void
-CControl::SetWidth (uint w)
+CControl::SetWidth (unsigned int w)
 {
   Erase ();
   Width = w;
@@ -839,14 +839,14 @@ CControl::SetWidth (uint w)
   Draw ();
 }
 
-uint
+unsigned int
 CControl::GetWidth (void)
 {
   return Width;
 }
 
 void
-CControl::SetHeight (uint h)
+CControl::SetHeight (unsigned int h)
 {
   Erase ();
   Height = h;
@@ -854,19 +854,19 @@ CControl::SetHeight (uint h)
   Draw ();
 }
 
-uint
+unsigned int
 CControl::GetHeight (void)
 {
   return Height;
 }
 
 void
-CControl::SetBorder (uint b)
+CControl::SetBorder (unsigned int b)
 {
   Border = b;
 }
 
-uint
+unsigned int
 CControl::GetBorder (void)
 {
   return Border;
@@ -895,7 +895,7 @@ CControl::SetColor (const lxString name)
 }
 
 void
-CControl::SetColor (uint r, uint g, uint b)
+CControl::SetColor (unsigned int r, unsigned int g, unsigned int b)
 {
   if (Win != NULL)
     {
@@ -1064,7 +1064,7 @@ CControl::GetChildCount (void)
 
 
 CControl *
-CControl::GetChild (uint child)
+CControl::GetChild (unsigned int child)
 {
   return Child[child];
 }

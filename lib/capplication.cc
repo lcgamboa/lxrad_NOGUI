@@ -376,7 +376,7 @@ CApplication::GetAWindowCount (void)
 }
 
 CWindow *
-CApplication::GetAWindow (uint window)
+CApplication::GetAWindow (unsigned int window)
 {
   return AWindowList[window];
 }

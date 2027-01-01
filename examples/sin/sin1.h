@@ -10,7 +10,7 @@ class CPWindow1:public CPWindow
   CDraw draw1;
   CTimer timer1;
   /*#Events*/
-  void draw1_EvMouseButtonPress(CControl * control, uint button, uint x, uint y,uint state);
+  void draw1_EvMouseButtonPress(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
   void timer1_EvOnTime(CControl * control);
 
   /*#Others*/

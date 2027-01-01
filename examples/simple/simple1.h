@@ -23,12 +23,12 @@ class CPWindow1:public CPWindow
   CItemMenu menu1_File_Exit;
   CItemMenu menu1_Help_About;
   /*#Events*/
-  void _EvMouseButtonPress(CControl * control, uint button, uint x, uint y,uint state);
-  void button2_EvMouseButtonPress(CControl * control, uint button, uint x, uint y,uint state);
-  void button3_EvMouseButtonPress(CControl * control, uint button, uint x, uint y,uint state);
-  void button4_EvMouseButtonPress(CControl * control, uint button, uint x, uint y,uint state);
-  void button5_EvMouseButtonPress(CControl * control, uint button, uint x, uint y,uint state);
-  void button1_EvMouseButtonPress(CControl * control, uint button, uint x, uint y,uint state);
+  void _EvMouseButtonPress(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
+  void button2_EvMouseButtonPress(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
+  void button3_EvMouseButtonPress(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
+  void button4_EvMouseButtonPress(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
+  void button5_EvMouseButtonPress(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
+  void button1_EvMouseButtonPress(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
   void menu1_File_Exit_EvMenuActive(CControl * control);
   void menu1_Help_About_EvMenuActive(CControl * control);
 

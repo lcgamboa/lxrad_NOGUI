@@ -16,10 +16,10 @@ class CPWindow1:public CWindow
   CButton button3;
   CButton button4;
   /*#Events*/
-  void button1_EvMouseButtonClick(CControl * control, uint button, uint x, uint y,uint state);
-  void button2_EvMouseButtonClick(CControl * control, uint button, uint x, uint y,uint state);
-  void button3_EvMouseButtonClick(CControl * control, uint button, uint x, uint y,uint state);
-  void button4_EvMouseButtonClick(CControl * control, uint button, uint x, uint y,uint state);
+  void button1_EvMouseButtonClick(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
+  void button2_EvMouseButtonClick(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
+  void button3_EvMouseButtonClick(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
+  void button4_EvMouseButtonClick(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
 
   /*#Others*/
   CPWindow1(void);

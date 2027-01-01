@@ -112,7 +112,7 @@ CItemMenu::GetContext (void)
   Context.AddLine ("MouseButtonPress=" + btoa (GetEv (true)) + ";event");
   
   /*
-  for (uint i = 0; i < Context.GetLinesCount(); i++)
+  for (unsigned int i = 0; i < Context.GetLinesCount(); i++)
   {
   if(Context.GetLine(i).find("PopupMenu") == 0)
     Context.DelLine(i);
@@ -126,7 +126,7 @@ CItemMenu::SetContext (lxStringList context)
 {
   Erase ();
   CObject::SetContext (context);
-  for (uint i = 0; i < context.GetLinesCount (); i++)
+  for (unsigned int i = 0; i < context.GetLinesCount (); i++)
     {
       lxString line = Context.GetLine (i);
       lxString arg;

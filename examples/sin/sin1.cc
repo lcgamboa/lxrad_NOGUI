@@ -9,7 +9,7 @@ CPWindow1 Window1;
 //Implementation
 
 void
-CPWindow1::draw1_EvMouseButtonPress(CControl * control, uint button, uint x, uint y,uint state)
+CPWindow1::draw1_EvMouseButtonPress(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state)
 {
   int x1,y1,y2,y2a,c;
   float ic;

@@ -220,13 +220,13 @@ CSpind::GetDigits(void)
 }
 
 void
-CSpind::EditKeyPress (CControl * control, const uint key, const uint hk,  uint mask)
+CSpind::EditKeyPress (CControl * control, const unsigned int key, const unsigned int hk,  unsigned int mask)
 {
   Update ();
 };
 
 void
-CSpind::TButtonPress1 (CControl * control, uint button, uint x, uint y, uint state)
+CSpind::TButtonPress1 (CControl * control, unsigned int button, unsigned int x, unsigned int y, unsigned int state)
 {
   Value+=Inc;
   if(Value > Max)Value=Max;
@@ -234,7 +234,7 @@ CSpind::TButtonPress1 (CControl * control, uint button, uint x, uint y, uint sta
 };
 
 void
-CSpind::TButtonPress2 (CControl * control, uint button, uint x, uint y, uint state)
+CSpind::TButtonPress2 (CControl * control, unsigned int button, unsigned int x, unsigned int y, unsigned int state)
 {
   Value-=Inc;
   if(Value < Min)Value=Min;

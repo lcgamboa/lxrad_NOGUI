@@ -33,7 +33,7 @@ char
 MEdit (CEdit * control, vEvent event)
 {
   //buffers 
-  //uint cursorpos;
+  //unsigned int cursorpos;
   char key = event.key.key;
 
   /*
@@ -75,7 +75,7 @@ MEdit (CEdit * control, vEvent event)
 	case XK_BackSpace:
 	  if (control->GetText ().size () > 0)
 	    {
-	      uint cursorpos;
+	      unsigned int cursorpos;
 	      cursorpos = control->GetCursorPos ();
 	      lxString nstr = strndel (control->GetText ().c_str (), cursorpos);
 	      control->SetText (nstr);
@@ -102,7 +102,7 @@ MEdit (CEdit * control, vEvent event)
 	    {
 
 	      if (control->GetText ().size () ==
-		  (uint) (control->GetMaxLenght ()))
+		  (unsigned int) (control->GetMaxLenght ()))
 		return key;
 	      cursorpos = control->GetCursorPos ();
 	      lxString nstr = strnadd (control->GetText (), text[0], cursorpos);

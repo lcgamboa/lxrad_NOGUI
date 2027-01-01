@@ -56,7 +56,6 @@ using namespace std;
 #include<sys/time.h>
 #include<pthread.h>
 #include<stdint.h>
-typedef unsigned int uint;
 #ifndef DT_REG
 #define DT_REG 8
 #endif
@@ -80,13 +79,13 @@ typedef unsigned int uint;
 #define EVMAX 100
 #define DOUBLECLICKTIME 400
 
-#define EVMOUSEMOVE              (void(CControl::*)(CControl*,const uint,const uint,const uint,const uint))
-#define EVMOUSEBUTTONPRESS       (void(CControl::*)(CControl*,const uint,const uint,const uint,const uint))
-#define EVMOUSEBUTTONRELEASE     (void(CControl::*)(CControl*,const uint,const uint,const uint,const uint))
-#define EVMOUSEBUTTONCLICK       (void(CControl::*)(CControl*,const uint,const uint,const uint,const uint))
-#define EVMOUSEBUTTONDOUBLECLICK (void(CControl::*)(CControl*,const uint,const uint,const uint,const uint))
-#define EVKEYBOARDPRESS          (void(CControl::*)(CControl*,const uint,const uint,const uint))
-#define EVKEYBOARDRELEASE        (void(CControl::*)(CControl*,const uint,const uint,const uint))
+#define EVMOUSEMOVE              (void(CControl::*)(CControl*,const unsigned int,const unsigned int,const unsigned int,const unsigned int))
+#define EVMOUSEBUTTONPRESS       (void(CControl::*)(CControl*,const unsigned int,const unsigned int,const unsigned int,const unsigned int))
+#define EVMOUSEBUTTONRELEASE     (void(CControl::*)(CControl*,const unsigned int,const unsigned int,const unsigned int,const unsigned int))
+#define EVMOUSEBUTTONCLICK       (void(CControl::*)(CControl*,const unsigned int,const unsigned int,const unsigned int,const unsigned int))
+#define EVMOUSEBUTTONDOUBLECLICK (void(CControl::*)(CControl*,const unsigned int,const unsigned int,const unsigned int,const unsigned int))
+#define EVKEYBOARDPRESS          (void(CControl::*)(CControl*,const unsigned int,const unsigned int,const unsigned int))
+#define EVKEYBOARDRELEASE        (void(CControl::*)(CControl*,const unsigned int,const unsigned int,const unsigned int))
 #define EVPOINTERIN              (void(CControl::*)(CControl*))
 #define EVPOINTEROUT             (void(CControl::*)(CControl*))
 #define EVONDRAW                 (void(CControl::*)(CControl*))
@@ -105,7 +104,6 @@ typedef unsigned int uint;
 #define EVONCLOSE        	(void(CControl::*)(const int))
 #define EVONDROPFILE            (void(CControl::*)(CControl*,const lxString fname))
 
-typedef unsigned int uint;
 
 #define CA_LEFT   1
 #define CA_RIGHT  2

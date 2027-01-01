@@ -35,11 +35,11 @@ class CText:public CEdit
 {
 private:
   lxStringList Lines;
-  uint PLine;
-  uint PChar;
-  uint CursorLin;
+  unsigned int PLine;
+  unsigned int PChar;
+  unsigned int CursorLin;
   CScroll * Scroll;
-  uint nlines;
+  unsigned int nlines;
 public:
     CText (void);
    ~CText (void);
@@ -59,21 +59,21 @@ public:
   //propiedades
   void SetText (const lxString t);
   lxString GetText (void);
-  void SetCursorPos (uint cursorpos);
+  void SetCursorPos (unsigned int cursorpos);
   //void SetReadOnly(bool r);
   //bool GetReadOnly(void);
   //void SetAlign(CAlign align);
   //CAlign GetAlign(void);
   void SetX (int x);
   void SetY (int y);
-  void SetWidth (uint width);
-  void SetHeight (uint height);
+  void SetWidth (unsigned int width);
+  void SetHeight (unsigned int height);
   unsigned int GetCountLines (void);
-  lxString GetLine (uint linen);
+  lxString GetLine (unsigned int linen);
   //eventos
   void key_press (vEvent event);
   void ScrollOnChangePosition (CControl * scroll);
-  void ScrollOnButtonPress (CControl * control, const uint button, const uint x, const uint y,const uint state);
+  void ScrollOnButtonPress (CControl * control, const unsigned int button, const unsigned int x, const unsigned int y,const unsigned int state);
 };
 
 #endif

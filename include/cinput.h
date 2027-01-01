@@ -37,8 +37,8 @@ public:
   CLabel string1;
   CEdit edit1;
   bool Return;
-  void ButtonRelease1 (CControl * control, uint button, uint x, uint y,
-		       uint state);
+  void ButtonRelease1 (CControl * control, unsigned int button, unsigned int x, unsigned int y,
+		       unsigned int state);
     CInput (void);
 };
 

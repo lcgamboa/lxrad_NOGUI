@@ -67,12 +67,12 @@ CObject::GetClass (void)
 };
 
 void
-CObject::SetTag (uint tag)
+CObject::SetTag (unsigned int tag)
 {
   Tag = tag;
 };
 
-uint
+unsigned int
 CObject::GetTag (void)
 {
   return Tag;
@@ -107,7 +107,7 @@ CObject::SetContext (lxStringList context)
 {
   lxString name, type, value;
   Context.Clear ();
-  for (uint i = 0; i < context.GetLinesCount (); i++)
+  for (unsigned int i = 0; i < context.GetLinesCount (); i++)
     {
       
       Context.AddLine (context.GetLine (i));

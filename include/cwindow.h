@@ -41,10 +41,10 @@ class CWindow:public CControl
 protected:
   //Window * ADefaultRootWindow;
   //Screen *AScreen;
-  uint *AWhiteColor;
-  uint *ABlackColor;
+  unsigned int *AWhiteColor;
+  unsigned int *ABlackColor;
   Pixmap WPixmap;
-  uint PWidth,PHeight;
+  unsigned int PWidth,PHeight;
   lxString Title;
   unsigned int XMouse, YMouse;
   CControl *ControlOnFocus;
@@ -104,12 +104,12 @@ public:
   void SetSaveUnder (bool saveunder);
   void SetX (int x);
   void SetY (int y);
-  void SetWidth (uint width);
-  void SetHeight (uint height);
-  void SetXMouse (uint x);
-  uint GetXMouse (void);
-  void SetYMouse (uint y);
-  uint GetYMouse (void);
+  void SetWidth (unsigned int width);
+  void SetHeight (unsigned int height);
+  void SetXMouse (unsigned int x);
+  unsigned int GetXMouse (void);
+  void SetYMouse (unsigned int y);
+  unsigned int GetYMouse (void);
   void SetTitle (const lxString & title);
   lxString GetTitle (void);
   CControl *GetControlOnFocus (void);
@@ -120,8 +120,8 @@ public:
   void CirculateFocus (bool asc);
   int GetClientHeight (void);
   int GetClientWidth (void);
-  void SetClientHeight (uint h);
-  void SetClientWidth (uint w);
+  void SetClientHeight (unsigned int h);
+  void SetClientWidth (unsigned int w);
   //operator
   void *operator new (size_t sz);
   void operator delete(void* p);
