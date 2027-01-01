@@ -84,7 +84,6 @@ CApplication::ACreateWindow (CWindow * AWindow,CWindow *window)
     }
   if (AWindowCount == -1)
     AWindow->SetVisible (true,false);
-  AWindow->WCreate (window);
   AWindowCount++;
   CWindow **WindowList;
   WindowList = new CWindow *[AWindowCount + 1];
@@ -94,6 +93,7 @@ CApplication::ACreateWindow (CWindow * AWindow,CWindow *window)
   if (AWindowList)
     delete[]AWindowList;
   AWindowList = WindowList;
+  AWindow->WCreate (window);
   AWindow->Draw ();
 }
 
